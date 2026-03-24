@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jyotsna Patial — Web Designer Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f1c2e;
+    --navy-light: #1a2d45;
+    --gold: #b8965a;
+    --gold-light: #d4af72;
+    --slate: #4a5568;
+    --mist: #f7f8fa;
+    --white: #ffffff;
+    --border: #e2e8f0;
+    --text: #1a202c;
+    --muted: #718096;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', system-ui, sans-serif; font-size: 15px; line-height: 1.7; color: var(--text); background: var(--white); }
+
+  /* TOPBAR */
+  .topbar { background: var(--navy); color: rgba(255,255,255,0.5); font-size: 12px; letter-spacing: 0.05em; padding: 10px 60px; display: flex; justify-content: space-between; align-items: center; }
+  .topbar a { color: inherit; text-decoration: none; }
+  .topbar a:hover { color: rgba(255,255,255,0.9); }
+
+  /* NAVBAR */
+  nav { background: var(--white); border-bottom: 1px solid var(--border); padding: 0 60px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; height: 64px; }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--navy); letter-spacing: -0.01em; }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 36px; }
+  .nav-links a { font-size: 12px; font-weight: 600; color: var(--muted); text-decoration: none; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 0; border-bottom: 2px solid transparent; transition: color 0.2s, border-color 0.2s; }
+  .nav-links a:hover { color: var(--navy); border-color: var(--gold); }
+
+  /* HERO */
+  .hero { background: var(--navy); padding: 100px 60px 88px; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; right: -120px; top: -120px; width: 600px; height: 600px; border-radius: 50%; border: 1px solid rgba(184,150,90,0.1); pointer-events: none; }
+  .hero::after { content: ''; position: absolute; right: -60px; top: -60px; width: 420px; height: 420px; border-radius: 50%; border: 1px solid rgba(184,150,90,0.07); pointer-events: none; }
+  .hero-inner { max-width: 860px; position: relative; z-index: 1; }
+  .hero-eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 28px; }
+  .hero-eyebrow::before { content: ''; display: block; width: 32px; height: 1px; background: var(--gold); }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(44px, 6vw, 76px); font-weight: 700; color: var(--white); line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 28px; }
+  .hero h1 em { color: var(--gold-light); font-style: italic; }
+  .hero-desc { font-size: 17px; color: rgba(255,255,255,0.6); max-width: 560px; line-height: 1.8; margin-bottom: 44px; font-weight: 300; }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary { background: var(--gold); color: var(--navy); padding: 13px 32px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; border: none; cursor: pointer; transition: background 0.2s; display: inline-block; }
+  .btn-primary:hover { background: var(--gold-light); }
+  .btn-outline { background: transparent; color: rgba(255,255,255,0.75); padding: 12px 32px; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; border: 1px solid rgba(255,255,255,0.22); cursor: pointer; transition: border-color 0.2s, color 0.2s; display: inline-block; }
+  .btn-outline:hover { border-color: rgba(255,255,255,0.55); color: var(--white); }
+  .hero-stats { display: flex; gap: 60px; margin-top: 64px; padding-top: 48px; border-top: 1px solid rgba(255,255,255,0.07); flex-wrap: wrap; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 40px; font-weight: 700; color: var(--gold-light); line-height: 1; margin-bottom: 4px; }
+  .stat-label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.35); font-weight: 600; }
+
+  /* SECTIONS */
+  section { padding: 96px 60px; }
+  .section-header { margin-bottom: 60px; }
+  .section-tag { display: inline-flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+  .section-tag::before { content: ''; width: 24px; height: 2px; background: var(--gold); display: block; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(32px, 4vw, 48px); font-weight: 700; color: var(--navy); line-height: 1.15; letter-spacing: -0.02em; }
+  .section-title em { font-style: italic; color: var(--gold); }
+  .divider { width: 48px; height: 3px; background: var(--gold); margin-top: 20px; }
+
+  /* ABOUT */
+  #about { background: var(--mist); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .about-text p { color: var(--slate); font-size: 15px; line-height: 1.85; margin-bottom: 18px; }
+  .about-highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 32px; }
+  .highlight-item { padding: 14px 18px; background: var(--white); border: 1px solid var(--border); border-left: 3px solid var(--gold); font-size: 13px; color: var(--slate); line-height: 1.5; }
+  .contact-box { background: var(--navy); padding: 40px; color: var(--white); position: sticky; top: 88px; }
+  .contact-box h3 { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 600; margin-bottom: 28px; color: var(--white); }
+  .contact-row { display: flex; flex-direction: column; gap: 20px; }
+  .contact-item-label { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+  .contact-item-value { font-size: 14px; color: rgba(255,255,255,0.8); }
+  .contact-item-value a { color: inherit; text-decoration: none; }
+  .contact-item-value a:hover { color: var(--gold-light); }
+  .avail-badge { display: inline-flex; align-items: center; gap: 8px; margin-top: 28px; padding: 10px 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); font-size: 13px; color: rgba(255,255,255,0.65); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: #48bb78; flex-shrink: 0; }
+
+  /* SKILLS */
+  #skills { background: var(--white); }
+  .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+  .skill-category { background: var(--white); padding: 36px 28px; }
+  .skill-cat-label { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+  .skill-list { display: flex; flex-direction: column; gap: 14px; }
+  .skill-entry { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .skill-name { font-size: 13.5px; font-weight: 500; color: var(--navy); white-space: nowrap; }
+  .skill-bar-wrap { width: 72px; height: 2px; background: var(--border); flex-shrink: 0; }
+  .skill-bar { height: 100%; background: var(--navy); }
+
+  /* EXPERIENCE */
+  #experience { background: var(--mist); }
+  .exp-timeline { display: flex; flex-direction: column; gap: 0; }
+  .exp-card { display: grid; grid-template-columns: 260px 1fr; border-bottom: 1px solid var(--border); background: var(--white); transition: box-shadow 0.2s; }
+  .exp-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.06); position: relative; z-index: 1; }
+  .exp-left { padding: 40px 32px; border-right: 1px solid var(--border); background: var(--navy); display: flex; flex-direction: column; gap: 10px; }
+  .exp-company { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-light); }
+  .exp-period { font-size: 12px; color: rgba(255,255,255,0.35); letter-spacing: 0.04em; }
+  .exp-badge { display: inline-block; margin-top: 8px; padding: 4px 12px; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; background: rgba(184,150,90,0.12); border: 1px solid rgba(184,150,90,0.28); color: var(--gold-light); }
+  .exp-right { padding: 40px 44px; }
+  .exp-role { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: var(--navy); margin-bottom: 24px; line-height: 1.2; }
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .exp-bullets li { font-size: 14px; color: var(--slate); padding-left: 18px; position: relative; line-height: 1.7; }
+  .exp-bullets li::before { content: ''; position: absolute; left: 0; top: 10px; width: 6px; height: 1px; background: var(--gold); }
+
+  /* PROJECTS */
+  #projects { background: var(--white); }
+  .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+  .project-card { background: var(--white); padding: 44px 36px; display: flex; flex-direction: column; transition: background 0.2s; }
+  .project-card:hover { background: var(--mist); }
+  .project-num { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; }
+  .project-name { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; color: var(--navy); line-height: 1.2; margin-bottom: 12px; }
+  .project-desc { font-size: 14px; color: var(--muted); margin-bottom: 22px; line-height: 1.65; }
+  .project-divider { height: 1px; background: var(--border); margin-bottom: 22px; }
+  .project-stack { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 22px; }
+  .tech-tag { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--navy); padding: 4px 10px; border: 1px solid var(--border); background: var(--mist); }
+  .project-bullets { list-style: none; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .project-bullets li { font-size: 13px; color: var(--slate); padding-left: 16px; position: relative; line-height: 1.65; }
+  .project-bullets li::before { content: ''; position: absolute; left: 0; top: 9px; width: 5px; height: 1px; background: var(--gold); }
+
+  /* EDUCATION */
+  #education { background: var(--navy); padding: 96px 60px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 48px; }
+  .edu-section-tag { display: inline-flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(184,150,90,0.75); margin-bottom: 14px; }
+  .edu-section-tag::before { content: ''; width: 24px; height: 2px; background: rgba(184,150,90,0.75); display: block; }
+  .edu-degree { font-family: 'Playfair Display', serif; font-size: clamp(28px, 3.5vw, 48px); font-weight: 700; color: var(--white); line-height: 1.2; letter-spacing: -0.01em; margin-top: 12px; }
+  .edu-meta { margin-top: 24px; display: flex; gap: 36px; flex-wrap: wrap; }
+  .edu-meta-label { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+  .edu-meta-value { font-size: 15px; color: rgba(255,255,255,0.7); }
+  .edu-badge { padding: 40px 52px; border: 1px solid rgba(184,150,90,0.22); text-align: center; flex-shrink: 0; }
+  .edu-badge-deg { font-family: 'Playfair Display', serif; font-size: 56px; font-weight: 700; color: var(--gold-light); line-height: 1; margin-bottom: 8px; display: block; }
+  .edu-badge-label { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.35); font-weight: 600; }
+
+  /* FOOTER */
+  footer { background: #07101a; padding: 36px 60px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+  .footer-name { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 600; color: rgba(255,255,255,0.65); }
+  .footer-name span { color: var(--gold); }
+  .footer-copy { font-size: 12px; color: rgba(255,255,255,0.22); letter-spacing: 0.04em; }
+
+  /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    .projects-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 768px) {
+    .topbar, nav, .hero, section, #education, footer { padding-left: 24px; padding-right: 24px; }
+    .about-grid, .exp-card { grid-template-columns: 1fr; }
+    .skills-grid, .projects-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 32px; }
+    .about-highlights { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    #education { flex-direction: column; }
+    .contact-box { position: static; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span>Open to full-time &amp; freelance opportunities</span>
+  <span>
+    <a href="mailto:jyotsna.patial@gmail.com">jyotsna.patial@gmail.com</a>
+    &nbsp;|&nbsp;
+    <a href="tel:7837553403">+91 78375 53403</a>
+  </span>
+</div>
+
+<nav>
+  <div class="nav-logo">Jyotsna <span>Patial</span></div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Web Designer &amp; Frontend Developer</div>
+    <h1>Crafting Digital Experiences<br>with <em>Precision &amp; Purpose</em></h1>
+    <p class="hero-desc">5+ years building responsive, pixel-perfect web interfaces using HTML, CSS, JavaScript, and WordPress — with a focus on user experience, performance, and clean maintainable code.</p>
+    <div class="hero-actions">
+      <a href="#experience" class="btn-primary">View Experience</a>
+      <a href="mailto:jyotsna.patial@gmail.com" class="btn-outline">Get in Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">5+</div><div class="stat-label">Years Experience</div></div>
+      <div><div class="stat-num">3</div><div class="stat-label">Companies</div></div>
+      <div><div class="stat-num">10+</div><div class="stat-label">Projects Delivered</div></div>
+      <div><div class="stat-num">MCA</div><div class="stat-label">Qualification</div></div>
+    </div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="section-header">
+    <div class="section-tag">Profile</div>
+    <h2 class="section-title">About <em>Me</em></h2>
+    <div class="divider"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I am an experienced Web Designer with over 5 years of expertise in designing and developing visually compelling, user-friendly websites. My core strengths lie in HTML, CSS, and JavaScript, combined with deep proficiency in WordPress development and Adobe Photoshop.</p>
+      <p>I bring a holistic approach to web design — from gathering client requirements and producing design mockups, through to writing clean, maintainable front-end code and delivering fully tested, cross-browser compatible products.</p>
+      <p>Having worked across agile teams at multiple organisations, I bring proven experience collaborating with designers, developers, product managers, and QA teams to drive successful project outcomes on time and to brief.</p>
+      <div class="about-highlights">
+        <div class="highlight-item">Responsive &amp; cross-browser design</div>
+        <div class="highlight-item">WordPress theme customisation</div>
+        <div class="highlight-item">Photoshop UI &amp; visual design</div>
+        <div class="highlight-item">Agile &amp; sprint-based workflow</div>
+        <div class="highlight-item">Git &amp; SVN version control</div>
+        <div class="highlight-item">Junior developer mentorship</div>
+      </div>
+    </div>
+    <div>
+      <div class="contact-box">
+        <h3>Contact Details</h3>
+        <div class="contact-row">
+          <div>
+            <div class="contact-item-label">Email</div>
+            <div class="contact-item-value"><a href="mailto:jyotsna.patial@gmail.com">jyotsna.patial@gmail.com</a></div>
+          </div>
+          <div>
+            <div class="contact-item-label">Phone</div>
+            <div class="contact-item-value"><a href="tel:7837553403">+91 78375 53403</a></div>
+          </div>
+          <div>
+            <div class="contact-item-label">Role</div>
+            <div class="contact-item-value">Web Designer / Frontend Developer</div>
+          </div>
+          <div>
+            <div class="contact-item-label">Experience</div>
+            <div class="contact-item-value">5+ Years</div>
+          </div>
+          <div>
+            <div class="contact-item-label">Education</div>
+            <div class="contact-item-value">MCA — CGC College, 2014</div>
+          </div>
+        </div>
+        <div class="avail-badge">
+          <div class="dot"></div>
+          Open to new opportunities
+        </div>
+        <div class="avail-badge">
+          <div class="contact-item-label">LinkedIn</div>
+          <div class="contact-item-value">
+            <a href="https://www.linkedin.com/in/jyotsna-patial-5b59027b/" target="_blank">
+              https://www.linkedin.com/in/jyotsna-patial-5b59027b/
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-header">
+    <div class="section-tag">Capabilities</div>
+    <h2 class="section-title">Technical <em>Skills</em></h2>
+    <div class="divider"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-category">
+      <div class="skill-cat-label">Frontend</div>
+      <div class="skill-list">
+        <div class="skill-entry"><span class="skill-name">HTML5</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:96%"></div></div></div>
+        <div class="skill-entry"><span class="skill-name">CSS / CSS3</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:95%"></div></div></div>
+        <div class="skill-entry"><span class="skill-name">JavaScript</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:85%"></div></div></div>
+        <div class="skill-entry"><span class="skill-name">jQuery</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:88%"></div></div></div>
+        <div class="skill-entry"><span class="skill-name">Bootstrap</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:90%"></div></div></div>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-label">CMS &amp; Design</div>
+      <div class="skill-list">
+        <div class="skill-entry"><span class="skill-name">WordPress</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:92%"></div></div></div>
+        <div class="skill-entry"><span class="skill-name">Photoshop</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:88%"></div></div></div>
+        <div class="skill-entry"><span class="skill-name">Theme Customisation</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:90%"></div></div></div>
+        <div class="skill-entry"><span class="skill-name">Plugin Integration</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:85%"></div></div></div>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-label">Tools &amp; Version Control</div>
+      <div class="skill-list">
+        <div class="skill-entry"><span class="skill-name">Git</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:87%"></div></div></div>
+        <div class="skill-entry"><span class="skill-name">SVN</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:82%"></div></div></div>
+        <div class="skill-entry"><span class="skill-name">Jira</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:85%"></div></div></div>
+      </div>
+    </div>
+    <div class="skill-category">
+      <div class="skill-cat-label">Methodology</div>
+      <div class="skill-list">
+        <div class="skill-entry"><span class="skill-name">Agile / Scrum</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:90%"></div></div></div>
+        <div class="skill-entry"><span class="skill-name">Unit Testing</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:80%"></div></div></div>
+        <div class="skill-entry"><span class="skill-name">Code Review</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:88%"></div></div></div>
+        <div class="skill-entry"><span class="skill-name">Cross-browser Testing</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:92%"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-header">
+    <div class="section-tag">Career</div>
+    <h2 class="section-title">Work <em>Experience</em></h2>
+    <div class="divider"></div>
+  </div>
+  <div class="exp-timeline">
+    <div class="exp-card">
+      <div class="exp-left">
+        <div class="exp-company">Destm Technologies Pvt. Ltd.</div>
+        <div class="exp-period">2023 – 2024</div>
+        <div class="exp-badge">Web Designer</div>
+      </div>
+      <div class="exp-right">
+        <div class="exp-role">Web Designer</div>
+        <ul class="exp-bullets">
+          <li>Designed and developed responsive, visually polished user interfaces using HTML, CSS, and JavaScript, ensuring seamless user experience across devices and browsers.</li>
+          <li>Worked closely with clients to gather and refine requirements, ensuring project scope and functionality aligned precisely with business objectives.</li>
+          <li>Collaborated within cross-functional agile teams, actively participating in sprint planning, daily standups, and retrospectives to deliver consistent project outcomes.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-left">
+        <div class="exp-company">Mysense</div>
+        <div class="exp-period">2020 – 2022</div>
+        <div class="exp-badge">Web Designer</div>
+      </div>
+      <div class="exp-right">
+        <div class="exp-role">Web Designer</div>
+        <ul class="exp-bullets">
+          <li>Designed and developed custom WordPress themes for enterprise clients with a strong focus on UI principles and mobile-first responsive design.</li>
+          <li>Created high-quality visual design assets — banners, buttons, and icons — using Adobe Photoshop to ensure alignment with client branding standards.</li>
+          <li>Optimised website performance and collaborated with developers for accurate, efficient design-to-code implementation.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-left">
+        <div class="exp-company">Adreno</div>
+        <div class="exp-period">2016 – 2020</div>
+        <div class="exp-badge">WordPress Developer</div>
+      </div>
+      <div class="exp-right">
+        <div class="exp-role">WordPress Developer</div>
+        <ul class="exp-bullets">
+          <li>Built and maintained custom WordPress themes and enterprise websites, consistently adhering to UI/UX best practices and responsive design standards.</li>
+          <li>Integrated Salesforce with external systems and third-party APIs, enabling seamless data exchange, automation, and improved operational workflows.</li>
+          <li>Collaborated with developers to ensure design fidelity and worked on optimising website performance across all target platforms and browsers.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-header">
+    <div class="section-tag">Portfolio</div>
+    <h2 class="section-title">Selected <em>Projects</em></h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="projects-grid">
+
+    <!-- Bonisoir -->
+    <div class="project-card">
+      <img src="bonisoir.png" style="width:100%;margin-bottom:20px;border-radius:6px;" />
+      <div class="project-name">Bonisoir</div>
+      <p class="project-desc">Location-based app helping users discover nearby stores with real-time UI.</p>
+
+      <div class="project-stack">
+        <span class="tech-tag">HTML</span>
+        <span class="tech-tag">CSS</span>
+        <span class="tech-tag">JavaScript</span>
+      </div>
+
+      <a href="https://www.boni-soir.com/en/" target="_blank" class="btn-primary" style="margin-top:15px;">View Live</a>
+    </div>
+
+    <!-- Freshco -->
+    <div class="project-card">
+      <img src="freshco.png" style="width:100%;margin-bottom:20px;border-radius:6px;" />
+      <div class="project-name">Freshco</div>
+      <p class="project-desc">Online grocery platform with responsive UI and optimized performance.</p>
+
+      <div class="project-stack">
+        <span class="tech-tag">HTML</span>
+        <span class="tech-tag">WordPress</span>
+      </div>
+
+      <a href="https://www.freshco.com/" target="_blank" class="btn-primary" style="margin-top:15px;">View Live</a>
+    </div>
+
+    <!-- Divine Blush Beauty -->
+    <div class="project-card">
+      <img src="divine.png" style="width:100%;margin-bottom:20px;border-radius:6px;" />
+      <div class="project-name">Divine Blush Beauty</div>
+      <p class="project-desc">Beauty booking platform with dynamic pricing, service selection, and real-time appointment scheduling.</p>
+
+      <div class="project-stack">
+        <span class="tech-tag">React</span>
+        <span class="tech-tag">API</span>
+        <span class="tech-tag">Booking System</span>
+      </div>
+
+      <a href="https://divineblushbeauty.ca" target="_blank" class="btn-primary" style="margin-top:15px;">View Live</a>
+    </div>
+
+    <!-- Clear and Clean -->
+    <div class="project-card">
+      <img src="clean.png" style="width:100%;margin-bottom:20px;border-radius:6px;" />
+      <div class="project-name">Clear & Clean</div>
+      <p class="project-desc">Professional cleaning services website with modern UI and conversion-focused layout.</p>
+
+      <div class="project-stack">
+        <span class="tech-tag">HTML</span>
+        <span class="tech-tag">CSS</span>
+        <span class="tech-tag">UI/UX</span>
+      </div>
+
+      <a href="https://clearandclean.co.nz" target="_blank" class="btn-primary" style="margin-top:15px;">View Live</a>
+    </div>
+
+  </div>
+</section>
+
+<section id="education">
+  <div class="edu-left">
+    <div class="edu-section-tag">Academics</div>
+    <div class="edu-degree">Master of<br>Computer Application</div>
+    <div class="edu-meta">
+      <div>
+        <div class="edu-meta-label">Institution</div>
+        <div class="edu-meta-value">CGC College</div>
+      </div>
+      <div>
+        <div class="edu-meta-label">Year of Completion</div>
+        <div class="edu-meta-value">2014</div>
+      </div>
+      <div>
+        <div class="edu-meta-label">Degree</div>
+        <div class="edu-meta-value">MCA (Post-Graduate)</div>
+      </div>
+    </div>
+  </div>
+  <div class="edu-badge">
+    <span class="edu-badge-deg">MCA</span>
+    <div class="edu-badge-label">Post-Graduate Degree</div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-name">Jyotsna <span>Patial</span></div>
+  <div class="footer-copy">Web Designer &amp; Frontend Developer &nbsp;·&nbsp; jyotsna.patial@gmail.com</div>
+</footer>
+
+</body>
+</html>
